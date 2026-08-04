@@ -7,42 +7,43 @@
     <!-- Loads Tailwind CSS directly, no installation required -->
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-stone-950 text-stone-300 font-sans antialiased p-4 md:p-8">
+<body class="bg-gradient-to-b from-stone-950 via-stone-900 to-stone-950 text-stone-200 font-sans antialiased p-4 md:p-8 min-h-screen">
 
     <main class="max-w-2xl mx-auto">
         
         <!-- Header -->
-        <header class="text-center mb-8 mt-8">
-            <h1 class="text-4xl font-extrabold tracking-tight text-emerald-400 mb-2">Heather Ridge Condominiums</h1>
-            <p class="text-lg text-emerald-600 font-medium">9623 S 248th St, Kent, Washington</p>
+        <header class="text-center mb-8 mt-6">
+            <h1 class="text-4xl md:text-5xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-200 mb-2">Heather Ridge Condominiums</h1>
+            <p class="text-sm md:text-base text-emerald-500 font-semibold tracking-wide uppercase">9623 S 248th St, Kent, Washington</p>
         </header>
 
-        <!-- Hero Landmark Image -->
-        <div class="mb-8 rounded-2xl overflow-hidden border border-stone-800 shadow-xl bg-stone-900">
-            <img src="sign.jpg" alt="Heather Ridge Condominiums Entrance" class="w-full h-56 md:h-64 object-cover object-center opacity-90 hover:opacity-100 transition duration-300">
+        <!-- Cropped & Zoomed Hero Landmark Image -->
+        <div class="mb-8 rounded-3xl overflow-hidden border border-stone-800/80 shadow-2xl bg-stone-900 relative group">
+            <div class="absolute inset-0 bg-emerald-950/10 pointer-events-none z-10"></div>
+            <img src="sign.jpg" alt="Heather Ridge Condominiums Entrance" class="w-full h-48 md:h-60 object-cover object-[center_40%] scale-125 transform group-hover:scale-130 transition duration-700">
         </div>
 
         <!-- Primary Actions (The Funnel) -->
         <section class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
             <!-- Routes to Cloudflare Vanity Redirect -->
-            <a href="https://portal.heatherridgecondos.org" class="flex items-center justify-center bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-4 px-6 rounded-xl shadow-sm transition">
+            <a href="https://portal.heatherridgecondos.org" class="flex items-center justify-center bg-emerald-600 hover:bg-emerald-500 text-stone-950 font-bold py-4 px-6 rounded-2xl shadow-lg shadow-emerald-950/50 transition transform active:scale-95">
                 Pay Dues & Portal
             </a>
             
             <!-- Multi-Channel Maintenance Dispatch Dropdown -->
             <div class="relative">
-                <details class="group">
-                    <summary class="list-none flex items-center justify-center bg-stone-800 hover:bg-stone-700 text-stone-200 font-bold py-4 px-6 rounded-xl shadow-sm transition cursor-pointer select-none">
-                        Submit Maintenance &darr;
+                <details class="group/drop">
+                    <summary class="list-none flex items-center justify-center bg-stone-800 hover:bg-stone-700 text-stone-200 font-bold py-4 px-6 rounded-2xl shadow-lg shadow-black/40 transition cursor-pointer select-none">
+                        Submit Maintenance <span class="ml-2 text-xs text-stone-400 group-open/drop:rotate-180 transition-transform">&darr;</span>
                     </summary>
-                    <div class="absolute left-0 right-0 mt-2 bg-stone-900 border border-stone-800 rounded-xl shadow-xl p-2 z-10 space-y-1">
-                        <a href="mailto:maintenance@heatherridgecondos.org?cc=jason@onewayproperties.org&subject=Maintenance Request: [Unit Number]" class="block p-3 hover:bg-stone-800 rounded-lg text-sm text-stone-300 transition">
+                    <div class="absolute left-0 right-0 mt-2 bg-stone-900/95 backdrop-blur-md border border-stone-800 rounded-2xl shadow-2xl p-2 z-20 space-y-1">
+                        <a href="mailto:maintenance@heatherridgecondos.org?cc=jason@onewayproperties.org&subject=Maintenance Request: [Unit Number]" class="block p-3 hover:bg-stone-800/80 rounded-xl text-sm text-stone-300 transition">
                             &rarr; Open Desktop Mail App
                         </a>
-                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=maintenance@heatherridgecondos.org&cc=jason@onewayproperties.org&su=Maintenance%20Request:%20[Unit%20Number]" target="_blank" rel="noopener" class="block p-3 hover:bg-stone-800 rounded-lg text-sm text-stone-300 transition">
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=maintenance@heatherridgecondos.org&cc=jason@onewayproperties.org&su=Maintenance%20Request:%20[Unit%20Number]" target="_blank" rel="noopener" class="block p-3 hover:bg-stone-800/80 rounded-xl text-sm text-stone-300 transition">
                             &rarr; Open in Gmail (Web)
                         </a>
-                        <button onclick="navigator.clipboard.writeText('maintenance@heatherridgecondos.org'); alert('Maintenance email copied to clipboard!');" class="w-full text-left block p-3 hover:bg-stone-800 rounded-lg text-sm text-emerald-400 font-medium transition cursor-pointer">
+                        <button onclick="navigator.clipboard.writeText('maintenance@heatherridgecondos.org'); alert('Maintenance email copied to clipboard!');" class="w-full text-left block p-3 hover:bg-stone-800/80 rounded-xl text-sm text-emerald-400 font-medium transition cursor-pointer">
                             &rarr; Copy Email Address
                         </button>
                     </div>
@@ -51,69 +52,59 @@
         </section>
 
         <!-- Escalation Matrix -->
-        <section class="bg-stone-900 rounded-xl shadow-sm border border-stone-800 p-6 md:p-8 mb-8">
-            <h2 class="text-2xl font-bold border-b border-stone-800 pb-4 mb-6 text-emerald-400">Contact & Support</h2>
+        <section class="bg-stone-900/60 backdrop-blur-xl rounded-3xl shadow-xl border border-stone-800/80 p-6 md:p-8 mb-8">
+            <h2 class="text-xl font-bold border-b border-stone-800/80 pb-4 mb-6 text-emerald-400 tracking-wide">Contact & Support</h2>
             
-            <div class="mb-8">
-                <h3 class="font-bold text-stone-200 text-lg">Property Management</h3>
-                <p class="text-stone-400 text-sm mb-3">For all maintenance, portal access, dues, and immediate rule enforcement.</p>
-                <div class="bg-stone-950 p-4 rounded-lg border border-stone-800">
-                    <p class="font-semibold text-stone-200">Jason Drengson</p>
-                    <p class="text-stone-500 text-sm">One Way Properties</p>
-                    <a href="mailto:jason@onewayproperties.org" class="text-emerald-500 hover:text-rose-400 font-medium mt-1 inline-block transition">jason@onewayproperties.org</a>
+            <div class="mb-6">
+                <h3 class="font-bold text-stone-200 text-base">Property Management</h3>
+                <p class="text-stone-400 text-xs md:text-sm mb-3">For all maintenance, portal access, dues, and immediate rule enforcement.</p>
+                <div class="bg-stone-950/60 p-4 rounded-2xl border border-stone-800/60">
+                    <p class="font-semibold text-stone-200 text-sm">Jason Drengson</p>
+                    <p class="text-stone-500 text-xs">One Way Properties</p>
+                    <a href="mailto:jason@onewayproperties.org" class="text-emerald-400 hover:text-rose-400 text-sm font-medium mt-1 inline-block transition">jason@onewayproperties.org</a>
                 </div>
             </div>
 
             <div>
-                <h3 class="font-bold text-stone-200 text-lg">HOA Board of Directors</h3>
-                <p class="text-stone-400 text-sm mb-3">Strictly for governance, vendor proposals, and management escalations.</p>
-                <div class="bg-stone-950 p-4 rounded-lg border border-stone-800">
-                    <a href="mailto:board@heatherridgecondos.org" class="text-emerald-500 hover:text-rose-400 font-medium transition">board@heatherridgecondos.org</a>
+                <h3 class="font-bold text-stone-200 text-base">HOA Board of Directors</h3>
+                <p class="text-stone-400 text-xs md:text-sm mb-3">Strictly for governance, vendor proposals, and management escalations.</p>
+                <div class="bg-stone-950/60 p-4 rounded-2xl border border-stone-800/60">
+                    <a href="mailto:board@heatherridgecondos.org" class="text-emerald-400 hover:text-rose-400 text-sm font-medium transition">board@heatherridgecondos.org</a>
                 </div>
             </div>
         </section>
 
         <!-- Document Vault -->
-        <section class="bg-stone-900 rounded-xl shadow-sm border border-stone-800 p-6 md:p-8 mb-12">
-            <h2 class="text-2xl font-bold border-b border-stone-800 pb-4 mb-6 text-emerald-400">Public Documents</h2>
+        <section class="bg-stone-900/60 backdrop-blur-xl rounded-3xl shadow-xl border border-stone-800/80 p-6 md:p-8 mb-12">
+            <h2 class="text-xl font-bold border-b border-stone-800/80 pb-4 mb-6 text-emerald-400 tracking-wide">Public Documents</h2>
             
             <div class="space-y-3">
                 <!-- House Rules -->
-                <a href="House%20Rules%20and%20Regulations,%20Heather%20Ridge.pdf" class="block p-4 hover:bg-stone-800 rounded-lg border border-stone-800 transition group">
+                <a href="House%20Rules%20and%20Regulations,%20Heather%20Ridge.pdf" class="block p-4 hover:bg-stone-800/50 rounded-2xl border border-stone-800/60 transition group">
                     <div class="flex justify-between items-center">
-                        <span class="font-semibold text-emerald-500 group-hover:text-rose-400 transition">House Rules (July 2026)</span>
-                        <span class="text-stone-500 group-hover:text-rose-400">&rarr;</span>
+                        <span class="font-semibold text-stone-200 group-hover:text-emerald-400 text-sm transition">House Rules (July 2026)</span>
+                        <span class="text-stone-500 group-hover:text-emerald-400 transition">&rarr;</span>
                     </div>
-                    <p class="text-xs text-stone-500 mt-1">Includes deck BBQ fire ban, smoke detector testing, and the 55°F winter heating mandate.</p>
+                    <p class="text-xs text-stone-400 mt-1">Includes deck BBQ fire ban, smoke detector testing, and the 55°F winter heating mandate.</p>
                 </a>
 
                 <!-- CC&Rs -->
-                <a href="Declaration,%20Heather%20Ridge.pdf" class="block p-4 hover:bg-stone-800 rounded-lg border border-stone-800 transition group">
+                <a href="Declaration,%20Heather%20Ridge.pdf" class="block p-4 hover:bg-stone-800/50 rounded-2xl border border-stone-800/60 transition group">
                     <div class="flex justify-between items-center">
-                        <span class="font-semibold text-emerald-500 group-hover:text-rose-400 transition">Condominium Declaration (CC&Rs)</span>
-                        <span class="text-stone-500 group-hover:text-rose-400">&rarr;</span>
+                        <span class="font-semibold text-stone-200 group-hover:text-emerald-400 text-sm transition">Condominium Declaration (CC&Rs)</span>
+                        <span class="text-stone-500 group-hover:text-emerald-400 transition">&rarr;</span>
                     </div>
-                    <p class="text-xs text-stone-500 mt-1">Legally recorded property boundaries and community covenants.</p>
+                    <p class="text-xs text-stone-400 mt-1">Legally recorded property boundaries and community covenants.</p>
                 </a>
 
                 <!-- Bylaws -->
-                <a href="Bylaws,%20Heather%20Ridge%20Complete.pdf" class="block p-4 hover:bg-stone-800 rounded-lg border border-stone-800 transition group">
+                <a href="Bylaws,%20Heather%20Ridge%20Complete.pdf" class="block p-4 hover:bg-stone-800/50 rounded-2xl border border-stone-800/60 transition group">
                     <div class="flex justify-between items-center">
-                        <span class="font-semibold text-emerald-500 group-hover:text-rose-400 transition">Corporate Bylaws</span>
-                        <span class="text-stone-500 group-hover:text-rose-400">&rarr;</span>
+                        <span class="font-semibold text-stone-200 group-hover:text-emerald-400 text-sm transition">Corporate Bylaws</span>
+                        <span class="text-stone-500 group-hover:text-emerald-400 transition">&rarr;</span>
                     </div>
-                    <p class="text-xs text-stone-500 mt-1">Rules regarding board elections, meetings, and voting quorum.</p>
+                    <p class="text-xs text-stone-400 mt-1">Rules regarding board elections, meetings, and voting quorum.</p>
                 </a>
-
-                <!-- ARC Form (Temporarily Hidden)
-                <a href="[LINK_TO_ARC_FORM_PDF]" class="block p-4 hover:bg-stone-800 rounded-lg border border-stone-800 transition group">
-                    <div class="flex justify-between items-center">
-                        <span class="font-semibold text-emerald-500 group-hover:text-rose-400 transition">Architectural Review Request (ARC)</span>
-                        <span class="text-stone-500 group-hover:text-rose-400">&rarr;</span>
-                    </div>
-                    <p class="text-xs text-stone-500 mt-1">Required for any unit modifications (windows, hard flooring, etc.).</p>
-                </a>
-                -->
             </div>
         </section>
 
