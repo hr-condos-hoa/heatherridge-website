@@ -23,10 +23,26 @@
             <a href="https://portal.heatherridgecondos.org" class="flex items-center justify-center bg-emerald-700 hover:bg-emerald-600 text-white font-bold py-4 px-6 rounded-xl shadow-sm transition">
                 Pay Dues & Portal
             </a>
-            <!-- Dual-Dispatch to Chris (via Cloudflare) and Jason (via CC) -->
-            <a href="mailto:maintenance@heatherridgecondos.org?cc=jason@onewayproperties.org&subject=Maintenance Request: [Unit Number]" class="flex items-center justify-center bg-stone-800 hover:bg-stone-700 text-stone-200 font-bold py-4 px-6 rounded-xl shadow-sm transition">
-                Submit Maintenance
-            </a>
+            
+            <!-- Multi-Channel Maintenance Dispatch Dropdown -->
+            <div class="relative">
+                <details class="group">
+                    <summary class="list-none flex items-center justify-center bg-stone-800 hover:bg-stone-700 text-stone-200 font-bold py-4 px-6 rounded-xl shadow-sm transition cursor-pointer select-none">
+                        Submit Maintenance &darr;
+                    </summary>
+                    <div class="absolute left-0 right-0 mt-2 bg-stone-900 border border-stone-800 rounded-xl shadow-xl p-2 z-10 space-y-1">
+                        <a href="mailto:maintenance@heatherridgecondos.org?cc=jason@onewayproperties.org&subject=Maintenance Request: [Unit Number]" class="block p-3 hover:bg-stone-800 rounded-lg text-sm text-stone-300 transition">
+                            &rarr; Open Desktop Mail App
+                        </a>
+                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=maintenance@heatherridgecondos.org&cc=jason@onewayproperties.org&su=Maintenance%20Request:%20[Unit%20Number]" target="_blank" rel="noopener" class="block p-3 hover:bg-stone-800 rounded-lg text-sm text-stone-300 transition">
+                            &rarr; Open in Gmail (Web)
+                        </a>
+                        <button onclick="navigator.clipboard.writeText('maintenance@heatherridgecondos.org'); alert('Maintenance email copied to clipboard!');" class="w-full text-left block p-3 hover:bg-stone-800 rounded-lg text-sm text-emerald-400 font-medium transition cursor-pointer">
+                            &rarr; Copy Email Address
+                        </button>
+                    </div>
+                </details>
+            </div>
         </section>
 
         <!-- Escalation Matrix -->
