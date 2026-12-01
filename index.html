@@ -3,130 +3,1720 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Heather Ridge Condominiums | Kent, WA</title>
-    <!-- Loads Tailwind CSS directly, no installation required -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Heather Ridge Condominiums HOA | Kent, WA</title>
+    <meta name="description" content="The public resident portal for Heather Ridge Condominiums in Kent, Washington: pay dues, request maintenance, review community guidance, and download governing documents.">
+    <link rel="canonical" href="https://heatherridgecondos.org/">
+    <meta name="theme-color" content="#123a32">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Heather Ridge Condominiums HOA">
+    <meta property="og:description" content="Resident actions, community guidance, contacts, and governing documents for Heather Ridge Condominiums in Kent, Washington.">
+    <meta property="og:url" content="https://heatherridgecondos.org/">
+    <meta property="og:image" content="https://heatherridgecondos.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Heather Ridge Condominium Homeowners Association",
+        "url": "https://heatherridgecondos.org/",
+        "image": "https://heatherridgecondos.org/og-image.jpg",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "9623 S 248th St",
+            "addressLocality": "Kent",
+            "addressRegion": "WA",
+            "addressCountry": "US"
+        }
+    }
+    </script>
+    <script>
+        (function () {
+            try {
+                if (localStorage.getItem('hr-theme') === 'light') {
+                    document.documentElement.setAttribute('data-theme', 'light');
+                }
+            } catch (error) {}
+        })();
+    </script>
+    <style>
+        :root {
+            color-scheme: dark;
+            --ink: #e8efe9;
+            --ink-soft: #c3d1c7;
+            --muted: #97aa9e;
+            --pine: #9ecdb2;
+            --pine-deep: #0b2923;
+            --pine-mid: #8bc4a5;
+            --heading: #eef4ec;
+            --sage: #263b31;
+            --sage-soft: #16261f;
+            --cream: #0e1a16;
+            --paper: #1b2c25;
+            --brick: #dda077;
+            --brick-dark: #dda077;
+            --amber: #e8ba70;
+            --rose: #a63c34;
+            --rose-soft: rgba(200, 90, 75, 0.13);
+            --rose-text: #f0b8ae;
+            --rose-line: rgba(200, 90, 75, 0.35);
+            --rose-pill-bg: rgba(255, 255, 255, 0.07);
+            --line: #2c4238;
+            --note-bg: rgba(232, 186, 112, 0.08);
+            --note-border: rgba(232, 186, 112, 0.25);
+            --doc-icon-bg: rgba(221, 160, 119, 0.14);
+            --shadow: 0 22px 60px rgba(0, 0, 0, 0.45);
+            --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.35);
+            --radius-lg: 28px;
+            --radius-md: 18px;
+            --radius-sm: 12px;
+            --container: 1180px;
+        }
+
+        [data-theme="light"] {
+            color-scheme: light;
+            --ink: #10201c;
+            --ink-soft: #263b35;
+            --muted: #5a6d66;
+            --pine: #123a32;
+            --pine-mid: #1c594c;
+            --heading: #0b2923;
+            --sage: #dce8dd;
+            --sage-soft: #eef4ed;
+            --cream: #f6f2e8;
+            --paper: #fffdf8;
+            --brick: #a84f37;
+            --brick-dark: #7f3928;
+            --rose: #8f2c2c;
+            --rose-soft: #fbeeee;
+            --rose-text: #6f1f1f;
+            --rose-line: #eccccc;
+            --rose-pill-bg: #ffffff;
+            --line: #d8e0d8;
+            --note-bg: #fbf6e9;
+            --note-border: #eadfbf;
+            --doc-icon-bg: #f5e7df;
+            --shadow: 0 22px 60px rgba(16, 32, 28, 0.13);
+            --shadow-soft: 0 12px 32px rgba(16, 32, 28, 0.09);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 86px;
+        }
+
+        body {
+            margin: 0;
+            color: var(--ink);
+            background: var(--cream);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            text-rendering: optimizeLegibility;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img,
+        svg {
+            display: block;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        button,
+        input,
+        textarea,
+        select {
+            font: inherit;
+        }
+
+        ::selection {
+            color: var(--pine-deep);
+            background: var(--amber);
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--amber);
+            outline-offset: 4px;
+        }
+
+        .container {
+            width: min(calc(100% - 32px), var(--container));
+            margin-inline: auto;
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .skip-link {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            z-index: 100;
+            padding: 10px 14px;
+            color: var(--pine-deep);
+            background: var(--amber);
+            border-radius: 999px;
+            transform: translateY(-180%);
+            transition: transform 160ms ease;
+        }
+
+        .skip-link:focus {
+            transform: translateY(0);
+        }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            color: white;
+            background: rgba(11, 41, 35, 0.94);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            backdrop-filter: blur(16px);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            min-height: 72px;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            min-width: max-content;
+            text-decoration: none;
+        }
+
+        .brand-mark {
+            display: grid;
+            place-items: center;
+            width: 42px;
+            height: 42px;
+            color: var(--pine-deep);
+            background: linear-gradient(135deg, var(--amber), #f3d99e);
+            border-radius: 14px;
+            font-family: Georgia, serif;
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.14);
+        }
+
+        .brand-text {
+            display: grid;
+            line-height: 1.15;
+        }
+
+        .brand-text strong {
+            font-family: Georgia, serif;
+            font-size: 1.08rem;
+            letter-spacing: 0.01em;
+        }
+
+        .brand-text small {
+            margin-top: 3px;
+            color: rgba(255, 255, 255, 0.72);
+            font-size: 0.73rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 4px;
+            overflow-x: auto;
+            scrollbar-width: none;
+        }
+
+        .nav-links::-webkit-scrollbar {
+            display: none;
+        }
+
+        .nav-links a {
+            padding: 9px 12px;
+            color: rgba(255, 255, 255, 0.82);
+            border-radius: 999px;
+            font-size: 0.91rem;
+            font-weight: 650;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: color 160ms ease, background 160ms ease;
+        }
+
+        .nav-links a:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-links .nav-cta {
+            margin-left: 6px;
+            color: var(--pine-deep);
+            background: var(--amber);
+        }
+
+        .nav-links .nav-cta:hover {
+            color: var(--pine-deep);
+            background: #f0ca88;
+        }
+
+        .theme-toggle {
+            display: grid;
+            flex: 0 0 auto;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            margin-left: 6px;
+            padding: 0;
+            color: rgba(255, 255, 255, 0.82);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            border-radius: 50%;
+            cursor: pointer;
+        }
+
+        .theme-toggle:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .theme-toggle svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .theme-toggle .icon-moon {
+            display: none;
+        }
+
+        [data-theme="light"] .theme-toggle .icon-moon {
+            display: block;
+        }
+
+        [data-theme="light"] .theme-toggle .icon-sun {
+            display: none;
+        }
+
+        .board-banner {
+            color: var(--pine-deep);
+            background: linear-gradient(90deg, #e8ba70, #f0cd8d);
+            border-bottom: 1px solid rgba(11, 41, 35, 0.25);
+        }
+
+        .board-banner-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 13px 0;
+        }
+
+        .board-banner p {
+            margin: 0;
+            font-size: 0.95rem;
+            line-height: 1.45;
+        }
+
+        .board-banner strong {
+            font-weight: 850;
+        }
+
+        .board-banner-cta {
+            flex: 0 0 auto;
+            padding: 9px 16px;
+            color: white;
+            background: var(--pine-deep);
+            border-radius: 999px;
+            font-size: 0.88rem;
+            font-weight: 800;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .board-banner-cta:hover {
+            background: #144037;
+        }
+
+        .hero {
+            position: relative;
+            isolation: isolate;
+            display: grid;
+            align-items: end;
+            min-height: clamp(580px, 82svh, 760px);
+            color: white;
+            overflow: hidden;
+            background: var(--pine-deep);
+        }
+
+        .hero picture,
+        .hero img {
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            width: 100%;
+            height: 100%;
+        }
+
+        .hero img {
+            object-fit: cover;
+            object-position: 50% 56%;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            background:
+                linear-gradient(90deg, rgba(6, 26, 22, 0.92) 0%, rgba(6, 26, 22, 0.76) 42%, rgba(6, 26, 22, 0.24) 100%),
+                linear-gradient(0deg, rgba(6, 26, 22, 0.82) 0%, rgba(6, 26, 22, 0.05) 48%);
+        }
+
+        .hero-content {
+            padding: 112px 0 72px;
+        }
+
+        .hero-copy {
+            max-width: 760px;
+        }
+
+        .eyebrow {
+            margin: 0 0 14px;
+            color: var(--amber);
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.17em;
+            text-transform: uppercase;
+        }
+
+        h1,
+        h2,
+        h3 {
+            margin: 0;
+            font-family: Georgia, "Times New Roman", serif;
+            line-height: 1.08;
+        }
+
+        h1 {
+            max-width: 820px;
+            font-size: clamp(2.8rem, 7vw, 5.7rem);
+            font-weight: 700;
+            letter-spacing: -0.045em;
+        }
+
+        .hero-lede {
+            max-width: 660px;
+            margin: 24px 0 0;
+            color: rgba(255, 255, 255, 0.86);
+            font-size: clamp(1.08rem, 2vw, 1.32rem);
+            line-height: 1.55;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 34px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 48px;
+            padding: 13px 19px;
+            border: 1px solid transparent;
+            border-radius: 999px;
+            font-weight: 800;
+            text-decoration: none;
+            transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+        }
+
+        .button:hover {
+            transform: translateY(-1px);
+        }
+
+        .button-primary {
+            color: var(--pine-deep);
+            background: var(--amber);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+        }
+
+        .button-primary:hover {
+            background: #f1cb88;
+        }
+
+        .button-secondary {
+            color: white;
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.34);
+            backdrop-filter: blur(8px);
+        }
+
+        .button-secondary:hover {
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 34px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .hero-meta li {
+            padding: 8px 12px;
+            color: rgba(255, 255, 255, 0.82);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            border-radius: 999px;
+            font-size: 0.88rem;
+            backdrop-filter: blur(8px);
+        }
+
+        .emergency-bar {
+            color: var(--rose-text);
+            background: var(--rose-soft);
+            border-bottom: 1px solid var(--rose-line);
+        }
+
+        .emergency-inner {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px 0;
+            font-size: 0.95rem;
+        }
+
+        .emergency-icon {
+            display: grid;
+            flex: 0 0 auto;
+            place-items: center;
+            width: 28px;
+            height: 28px;
+            color: white;
+            background: var(--rose);
+            border-radius: 50%;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .emergency-inner p {
+            margin: 0;
+        }
+
+        .emergency-inner a {
+            font-weight: 800;
+        }
+
+        .section {
+            padding: clamp(68px, 9vw, 112px) 0;
+        }
+
+        .section + .section {
+            border-top: 1px solid rgba(18, 58, 50, 0.09);
+        }
+
+        .section-muted {
+            background: var(--sage-soft);
+        }
+
+        .section-header {
+            display: grid;
+            grid-template-columns: minmax(0, 0.8fr) minmax(260px, 0.55fr);
+            gap: 28px;
+            align-items: end;
+            margin-bottom: 34px;
+        }
+
+        .section-header .eyebrow {
+            color: var(--brick);
+        }
+
+        h2 {
+            color: var(--heading);
+            font-size: clamp(2rem, 4vw, 3.3rem);
+            letter-spacing: -0.028em;
+        }
+
+        .section-intro {
+            margin: 0;
+            color: var(--muted);
+            font-size: 1.03rem;
+        }
+
+        .action-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .action-card,
+        .orientation-card,
+        .contact-card {
+            position: relative;
+            padding: 24px;
+            background: var(--paper);
+            border: 1px solid rgba(18, 58, 50, 0.12);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .action-card {
+            display: flex;
+            flex-direction: column;
+            min-height: 100%;
+        }
+
+        .action-icon {
+            display: grid;
+            place-items: center;
+            width: 46px;
+            height: 46px;
+            margin-bottom: 20px;
+            color: var(--pine);
+            background: var(--sage);
+            border-radius: 16px;
+        }
+
+        .action-icon svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .action-card h3,
+        .orientation-card h3,
+        .contact-card h3 {
+            color: var(--heading);
+            font-size: 1.32rem;
+            letter-spacing: -0.01em;
+        }
+
+        .action-card p,
+        .orientation-card p,
+        .contact-card p {
+            margin: 12px 0 0;
+            color: var(--muted);
+            font-size: 0.96rem;
+        }
+
+        .card-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: auto;
+            padding-top: 20px;
+            color: var(--pine-mid);
+            font-weight: 850;
+            text-decoration: none;
+        }
+
+        .card-link::after {
+            content: "→";
+            transition: transform 160ms ease;
+        }
+
+        .card-link:hover::after {
+            transform: translateX(3px);
+        }
+
+        .mini-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .mini-links a,
+        .mini-links button {
+            padding: 7px 10px;
+            color: var(--pine-mid);
+            background: var(--sage-soft);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 750;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .mini-links button:hover,
+        .mini-links a:hover {
+            background: var(--sage);
+        }
+
+        .orientation-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .orientation-card {
+            box-shadow: none;
+        }
+
+        .orientation-card ul {
+            display: grid;
+            gap: 10px;
+            margin: 18px 0 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .orientation-card li {
+            position: relative;
+            padding-left: 24px;
+            color: var(--ink-soft);
+            font-size: 0.95rem;
+        }
+
+        .orientation-card li::before {
+            content: "";
+            position: absolute;
+            top: 0.68em;
+            left: 0;
+            width: 10px;
+            height: 2px;
+            background: var(--brick);
+        }
+
+        .guide-note {
+            margin: -10px 0 24px;
+            padding: 16px 18px;
+            color: var(--ink-soft);
+            background: var(--note-bg);
+            border: 1px solid var(--note-border);
+            border-radius: var(--radius-md);
+            font-size: 0.94rem;
+        }
+
+        .guide-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            align-items: start;
+        }
+
+        details.guide-item {
+            overflow: hidden;
+            background: var(--paper);
+            border: 1px solid rgba(18, 58, 50, 0.12);
+            border-radius: var(--radius-md);
+            box-shadow: 0 8px 24px rgba(16, 32, 28, 0.06);
+        }
+
+        .guide-item summary {
+            position: relative;
+            padding: 20px 58px 20px 22px;
+            font-weight: 850;
+            color: var(--heading);
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .guide-item summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .guide-item summary::after {
+            content: "+";
+            position: absolute;
+            top: 50%;
+            right: 18px;
+            display: grid;
+            place-items: center;
+            width: 30px;
+            height: 30px;
+            color: var(--pine-mid);
+            background: var(--sage-soft);
+            border-radius: 50%;
+            font-size: 1.25rem;
+            font-weight: 600;
+            transform: translateY(-50%);
+            transition: transform 160ms ease, background 160ms ease;
+        }
+
+        .guide-item[open] summary::after {
+            background: var(--sage);
+            transform: translateY(-50%) rotate(45deg);
+        }
+
+        .guide-item summary span {
+            display: block;
+            margin-top: 4px;
+            color: var(--muted);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .guide-content {
+            padding: 0 22px 22px;
+            border-top: 1px solid var(--line);
+        }
+
+        .guide-content ul {
+            display: grid;
+            gap: 9px;
+            margin: 16px 0 0;
+            padding-left: 20px;
+            color: var(--ink-soft);
+            font-size: 0.95rem;
+        }
+
+        .document-list {
+            display: grid;
+            gap: 14px;
+        }
+
+        .document-card {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 18px;
+            align-items: center;
+            padding: 22px;
+            background: var(--paper);
+            border: 1px solid rgba(18, 58, 50, 0.12);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .document-main {
+            display: grid;
+            grid-template-columns: auto 1fr;
+            gap: 16px;
+            align-items: start;
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .document-icon {
+            display: grid;
+            place-items: center;
+            width: 48px;
+            height: 56px;
+            color: var(--brick-dark);
+            background: var(--doc-icon-bg);
+            border-radius: 12px 12px 16px 12px;
+        }
+
+        .document-icon svg {
+            width: 25px;
+            height: 25px;
+        }
+
+        .document-kicker {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--brick);
+            font-size: 0.74rem;
+            font-weight: 850;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+        }
+
+        .document-card h3 {
+            color: var(--heading);
+            font-size: 1.35rem;
+        }
+
+        .document-card p {
+            margin: 8px 0 0;
+            color: var(--muted);
+            font-size: 0.94rem;
+        }
+
+        .document-open {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            margin-top: 13px;
+            color: var(--pine-mid);
+            font-size: 0.9rem;
+            font-weight: 850;
+        }
+
+        .document-open::after {
+            content: "→";
+        }
+
+        .document-alternates {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            min-width: 190px;
+        }
+
+        .document-alternates a {
+            padding: 10px 12px;
+            color: var(--pine-mid);
+            background: var(--sage-soft);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            font-size: 0.86rem;
+            font-weight: 800;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .document-alternates a:hover {
+            background: var(--sage);
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 0.92fr) minmax(320px, 0.58fr);
+            gap: 18px;
+            align-items: start;
+        }
+
+        .contact-grid {
+            display: grid;
+            gap: 14px;
+        }
+
+        .contact-card {
+            box-shadow: none;
+        }
+
+        .contact-card.urgent {
+            background: var(--rose-soft);
+            border-color: var(--rose-line);
+        }
+
+        .contact-card.urgent h3 {
+            color: var(--rose-text);
+        }
+
+        .contact-methods {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .contact-methods a,
+        .contact-methods button {
+            padding: 8px 11px;
+            color: var(--pine-mid);
+            background: var(--sage-soft);
+            border: 1px solid var(--line);
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 800;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .contact-card.urgent .contact-methods a {
+            color: var(--rose-text);
+            background: var(--rose-pill-bg);
+            border-color: var(--rose-line);
+        }
+
+        .template-card {
+            position: sticky;
+            top: 96px;
+            padding: 26px;
+            color: white;
+            background: linear-gradient(145deg, var(--pine-deep), #173f36);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+        }
+
+        .template-card h3 {
+            color: white;
+            font-size: 1.55rem;
+        }
+
+        .template-card p {
+            margin: 12px 0 0;
+            color: rgba(255, 255, 255, 0.76);
+            font-size: 0.95rem;
+        }
+
+        .template-card ol {
+            display: grid;
+            gap: 10px;
+            margin: 20px 0;
+            padding-left: 22px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .template-card .button {
+            width: 100%;
+            color: var(--pine-deep);
+            background: var(--amber);
+        }
+
+        .board-note {
+            margin-top: 18px;
+            padding: 16px 18px;
+            color: var(--muted);
+            background: var(--sage-soft);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            font-size: 0.91rem;
+        }
+
+        .site-footer {
+            color: rgba(255, 255, 255, 0.78);
+            background: var(--pine-deep);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.7fr;
+            gap: 28px;
+            padding: 52px 0;
+        }
+
+        .site-footer h2 {
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        .site-footer p {
+            max-width: 680px;
+            margin: 12px 0 0;
+        }
+
+        .footer-links {
+            display: grid;
+            gap: 8px;
+            align-content: start;
+            justify-items: start;
+        }
+
+        .footer-links a {
+            color: white;
+            font-weight: 750;
+            text-decoration-color: rgba(255, 255, 255, 0.35);
+            text-underline-offset: 4px;
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 18px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            font-size: 0.84rem;
+        }
+
+        @media (max-width: 980px) {
+            .section-header,
+            .contact-layout,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .action-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .template-card {
+                position: static;
+            }
+        }
+
+        @media (max-width: 720px) {
+            html {
+                scroll-padding-top: 72px;
+            }
+
+            .nav {
+                min-height: 64px;
+            }
+
+            .brand-text small {
+                display: none;
+            }
+
+            .nav-links a:not(.nav-cta) {
+                display: none;
+            }
+
+            .board-banner-inner {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .hero {
+                min-height: 620px;
+            }
+
+            .hero::before {
+                background:
+                    linear-gradient(90deg, rgba(6, 26, 22, 0.9), rgba(6, 26, 22, 0.58)),
+                    linear-gradient(0deg, rgba(6, 26, 22, 0.84) 0%, rgba(6, 26, 22, 0.14) 56%);
+            }
+
+            .hero-content {
+                padding: 92px 0 52px;
+            }
+
+            .hero-actions .button {
+                width: 100%;
+            }
+
+            .action-grid,
+            .orientation-grid,
+            .guide-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .document-card,
+            .document-main {
+                grid-template-columns: 1fr;
+            }
+
+            .document-alternates {
+                flex-direction: row;
+                flex-wrap: wrap;
+                min-width: 0;
+            }
+
+            .document-alternates a {
+                flex: 1 1 150px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            *,
+            *::before,
+            *::after {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+            }
+        }
+
+        @media print {
+            :root {
+                --ink: #10201c;
+                --ink-soft: #263b35;
+                --muted: #5a6d66;
+                --pine: #123a32;
+                --pine-mid: #1c594c;
+                --heading: #0b2923;
+                --sage: #e4ece4;
+                --sage-soft: #f2f5f1;
+                --cream: #ffffff;
+                --paper: #ffffff;
+                --brick: #a84f37;
+                --brick-dark: #7f3928;
+                --rose-text: #6f1f1f;
+                --rose-soft: #ffffff;
+                --line: #d8e0d8;
+                --note-bg: #ffffff;
+                --doc-icon-bg: #f5e7df;
+                --shadow: none;
+                --shadow-soft: none;
+            }
+
+            .site-header,
+            .hero-actions,
+            .emergency-bar,
+            .board-banner,
+            .mini-links,
+            .contact-methods,
+            .template-card .button,
+            .footer-links {
+                display: none !important;
+            }
+
+            body {
+                background: white;
+            }
+
+            .hero {
+                min-height: 0;
+                color: var(--ink);
+                background: white;
+            }
+
+            .hero picture,
+            .hero::before {
+                display: none;
+            }
+
+            .hero-content {
+                padding: 24px 0;
+            }
+
+            .hero-lede,
+            .hero-meta li {
+                color: var(--ink);
+            }
+
+            .section {
+                padding: 28px 0;
+            }
+
+            details.guide-item {
+                break-inside: avoid;
+            }
+        }
+    </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased p-4 md:p-8 min-h-screen">
+<body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+    <span id="copy-status" class="sr-only" aria-live="polite"></span>
 
-    <main class="max-w-2xl mx-auto">
-        
-        <!-- Header -->
-        <header class="text-center mb-8 mt-6">
-            <h1 class="text-4xl md:text-5xl font-black tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-500 mb-2">Heather Ridge Condominiums</h1>
-            <p class="text-sm md:text-base text-emerald-700 font-semibold tracking-wide uppercase">9623 S 248th St, Kent, Washington</p>
-        </header>
-
-        <!-- Cropped & Zoomed Hero Landmark Image -->
-        <div class="mb-8 rounded-3xl overflow-hidden shadow-lg border border-slate-200 bg-white relative group">
-            <img src="sign.jpg" alt="Heather Ridge Condominiums Entrance" class="w-full h-48 md:h-60 object-cover object-[center_50%] scale-125 transform group-hover:scale-130 transition duration-700">
-        </div>
-
-        <!-- Primary Actions (The Funnel) -->
-        <section class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
-            <!-- Routes to Cloudflare Vanity Redirect -->
-            <a href="https://portal.heatherridgecondos.org" class="flex items-center justify-center bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 px-6 rounded-2xl shadow-md shadow-emerald-600/20 transition transform active:scale-95">
-                Pay Dues & Portal
+    <header class="site-header">
+        <nav class="nav container" aria-label="Primary navigation">
+            <a class="brand" href="#top" aria-label="Heather Ridge home">
+                <span class="brand-mark" aria-hidden="true">HR</span>
+                <span class="brand-text">
+                    <strong>Heather Ridge</strong>
+                    <small>Condominiums · Kent, WA</small>
+                </span>
             </a>
-            
-            <!-- Multi-Channel Maintenance Dispatch Dropdown -->
-            <div class="relative">
-                <details class="group/drop">
-                    <summary class="list-none flex items-center justify-center bg-slate-800 hover:bg-slate-700 text-white font-bold py-4 px-6 rounded-2xl shadow-md shadow-slate-800/20 transition cursor-pointer select-none">
-                        Submit Maintenance <span class="ml-2 text-xs text-slate-400 group-open/drop:rotate-180 transition-transform">&darr;</span>
-                    </summary>
-                    <div class="absolute left-0 right-0 mt-2 bg-white border border-slate-200 rounded-2xl shadow-xl p-2 z-20 space-y-1">
-                        <a href="mailto:maintenance@heatherridgecondos.org?subject=Maintenance Request: [Unit Number]" class="block p-3 hover:bg-slate-50 rounded-xl text-sm text-slate-700 transition">
-                            &rarr; Open Desktop Mail App
-                        </a>
-                        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=maintenance@heatherridgecondos.org&su=Maintenance%20Request:%20[Unit%20Number]" target="_blank" rel="noopener" class="block p-3 hover:bg-slate-50 rounded-xl text-sm text-slate-700 transition">
-                            &rarr; Open in Gmail (Web)
-                        </a>
-                        <button onclick="navigator.clipboard.writeText('maintenance@heatherridgecondos.org'); alert('Maintenance email copied to clipboard!');" class="w-full text-left block p-3 hover:bg-slate-50 rounded-xl text-sm text-emerald-600 font-medium transition cursor-pointer">
-                            &rarr; Copy Email Address
-                        </button>
+            <div class="nav-links">
+                <a href="#resident-actions">Resident actions</a>
+                <a href="#community-guide">Community guide</a>
+                <a href="#documents">Documents</a>
+                <a href="#contact">Contact</a>
+                <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode">
+                    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M19.1 4.9l-1.6 1.6M6.5 17.5l-1.6 1.6"/></svg>
+                    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 14.2A8.5 8.5 0 0 1 9.8 3.6a8.5 8.5 0 1 0 10.6 10.6Z"/></svg>
+                </button>
+                <a class="nav-cta" href="https://portal.heatherridgecondos.org" target="_blank" rel="noopener">Portal</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="main">
+        <section class="hero" id="top" aria-labelledby="hero-title">
+            <picture>
+                <source type="image/avif" srcset="sign-768.avif 768w, sign-1600.avif 1600w" sizes="100vw">
+                <source type="image/jpeg" srcset="sign-768.jpg 768w, sign.jpg 1600w" sizes="100vw">
+                <img src="sign.jpg" width="1600" height="1205" alt="The wooden Heather Ridge Condominiums entrance sign at dusk, framed by evergreen trees" fetchpriority="high">
+            </picture>
+            <div class="hero-content container">
+                <div class="hero-copy">
+                    <p class="eyebrow">Heather Ridge Condominium Homeowners Association</p>
+                    <h1 id="hero-title">Welcome to Heather Ridge.</h1>
+                    <p class="hero-lede">This page is for owners and residents. Use it to pay dues, request maintenance, review the community rules, and reach the property manager or the Board.</p>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="https://portal.heatherridgecondos.org" target="_blank" rel="noopener">Open resident portal</a>
+                        <a class="button button-secondary" href="mailto:maintenance@heatherridgecondos.org?subject=Maintenance%20Request%20-%20Unit%20%23&amp;body=Unit%20number%3A%0AExact%20location%3A%0AWhat%20is%20happening%3F%0AWhen%20did%20it%20start%3F%0AIs%20water%20actively%20leaking%20or%20is%20anyone%20in%20danger%3F%0A%0APlease%20attach%20photos%20if%20available.">Request maintenance</a>
                     </div>
-                </details>
+                    <ul class="hero-meta" aria-label="Community location and resources">
+                        <li>9623 S 248th St</li>
+                        <li>Kent, Washington</li>
+                        <li>Resident portal</li>
+                        <li>Public governing documents</li>
+                    </ul>
+                </div>
             </div>
         </section>
 
-        <!-- Escalation Matrix -->
-        <section class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-8 mb-8">
-            <h2 class="text-xl font-bold border-b border-slate-200 pb-4 mb-6 text-emerald-800 tracking-wide">Contact & Support</h2>
-            
-            <!-- Property Management -->
-            <div class="mb-8">
-                <h3 class="font-bold text-slate-900 text-base">Property Management & Maintenance</h3>
-                <p class="text-slate-600 text-xs md:text-sm mb-3">For dues and portal access, common-area maintenance, and issues that may involve an Association-maintained component. Routine requests should begin with property management.</p>
-                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-2 mb-3">
+        <!-- Board recruitment banner: automatically hidden after December 22, 2026. To remove it sooner, delete this aside and the script immediately following it. -->
+        <aside class="board-banner" data-board-banner aria-label="Board recruitment announcement">
+            <div class="board-banner-inner container">
+                <p><strong>Volunteer with the Board.</strong> Heather Ridge is looking for two new board members. One of the seats is an especially good fit for someone comfortable with budgets and bookkeeping — a future treasurer.</p>
+                <a class="board-banner-cta" href="mailto:jason@onewayproperties.net?subject=Board%20member%20interest%20-%20Heather%20Ridge&amp;body=Hi%20Jason%2C%0A%0AI%20am%20interested%20in%20one%20of%20the%20open%20Board%20seats%20at%20Heather%20Ridge.%0A%0AName%3A%0AUnit%20number%3A%0AInterested%20in%20the%20treasurer-oriented%20seat%3F%20(yes%20%2F%20no%20%2F%20maybe)%3A%0A%0AThanks!">Express interest</a>
+            </div>
+        </aside>
+        <script>
+            (function () {
+                var banner = document.querySelector('[data-board-banner]');
+                if (banner && Date.now() >= new Date('2026-12-23T00:00:00-08:00').getTime()) {
+                    banner.remove();
+                }
+            })();
+        </script>
+
+        <aside class="emergency-bar" aria-label="Emergency information">
+            <div class="emergency-inner container">
+                <span class="emergency-icon" aria-hidden="true">!</span>
+                <p><strong>Emergency?</strong> Call <a href="tel:911">911</a> first for an immediate threat to life, safety, or property. For urgent property issues, call One Way Properties at <a href="tel:2533933555">253-393-3555</a>. Email is not continuously monitored.</p>
+            </div>
+        </aside>
+
+        <section class="section" id="resident-actions" aria-labelledby="actions-title">
+            <div class="container">
+                <div class="section-header">
                     <div>
-                        <p class="font-semibold text-slate-900 text-sm">Jason Drengson</p>
-                        <p class="text-slate-500 text-xs">One Way Properties</p>
-                        <a href="mailto:jason@onewayproperties.net" class="text-emerald-600 hover:text-emerald-800 text-sm font-medium mt-0.5 inline-block transition">jason@onewayproperties.net</a>
+                        <p class="eyebrow">Start here</p>
+                        <h2 id="actions-title">Resident actions</h2>
                     </div>
-                    <div class="pt-2 border-t border-slate-200">
-                        <p class="text-xs text-slate-500">Maintenance Queue:</p>
-                        <a href="mailto:maintenance@heatherridgecondos.org" class="text-emerald-600 hover:text-emerald-800 text-sm font-medium inline-block transition">maintenance@heatherridgecondos.org</a>
-                    </div>
+                    <p class="section-intro">Most questions fall into one of these four categories. Dues and account questions go through the resident portal, repairs go to the maintenance email, and governance questions go to the Board.</p>
                 </div>
-                <!-- Emergency Warning -->
-                <div class="bg-rose-50 border border-rose-200 p-3 rounded-xl">
-                    <p class="text-xs text-rose-800 leading-relaxed">
-                        <strong class="text-rose-900">Emergency:</strong> For an immediate threat to life or property, call 911 when appropriate and contact the property management emergency number. Email is not monitored continuously.
-                    </p>
+
+                <div class="action-grid">
+                    <article class="action-card">
+                        <div class="action-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18"/><path d="M7 15h4"/></svg>
+                        </div>
+                        <h3>Pay dues &amp; manage your account</h3>
+                        <p>Assessment payments, account balances, portal access, and owner-account questions.</p>
+                        <a class="card-link" href="https://portal.heatherridgecondos.org" target="_blank" rel="noopener">Open resident portal</a>
+                    </article>
+
+                    <article class="action-card">
+                        <div class="action-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 5.9L3 18v3h3l5.8-5.8a4.5 4.5 0 0 0 5.9-6l-3.2 3.2-2.5-2.5 3.7-3.7Z"/></svg>
+                        </div>
+                        <h3>Request maintenance</h3>
+                        <p>Common-area issues and items that may involve an Association-maintained component. Include photos when useful.</p>
+                        <div class="mini-links" role="group" aria-label="Maintenance email options">
+                            <a href="mailto:maintenance@heatherridgecondos.org?subject=Maintenance%20Request%20-%20Unit%20%23">Email maintenance</a>
+                            <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=maintenance@heatherridgecondos.org&amp;su=Maintenance%20Request%20-%20Unit%20%23" target="_blank" rel="noopener">Use Gmail</a>
+                            <button type="button" data-copy="maintenance@heatherridgecondos.org">Copy address</button>
+                        </div>
+                    </article>
+
+                    <article class="action-card">
+                        <div class="action-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7.5" r="3.5"/><path d="M21 21v-2a4 4 0 0 0-3-3.87"/><path d="M15.5 4.13a3.5 3.5 0 0 1 0 6.74"/></svg>
+                        </div>
+                        <h3>Contact the Board</h3>
+                        <p>Governance questions and operational matters that remain unresolved after management has had a reasonable opportunity to respond.</p>
+                        <div class="mini-links" role="group" aria-label="Board email options">
+                            <a href="mailto:board@heatherridgecondos.org">Email the Board</a>
+                            <button type="button" data-copy="board@heatherridgecondos.org">Copy address</button>
+                        </div>
+                    </article>
+
+                    <article class="action-card">
+                        <div class="action-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6Z"/><path d="M14 2v6h6"/><path d="M9 13h7"/><path d="M9 17h7"/></svg>
+                        </div>
+                        <h3>Review governing documents</h3>
+                        <p>House Rules, the recorded Declaration, Bylaws, and a verified searchable bylaws transcription.</p>
+                        <a class="card-link" href="#documents">Open document library</a>
+                    </article>
                 </div>
-            </div>
-
-            <!-- Board Governance -->
-            <div>
-                <h3 class="font-bold text-slate-900 text-base">HOA Board of Directors</h3>
-                <p class="text-slate-600 text-xs md:text-sm mb-3">For board governance and operational matters that remain unresolved after management has had a reasonable opportunity to respond.</p>
-                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 mb-3">
-                    <a href="mailto:board@heatherridgecondos.org" class="text-emerald-600 hover:text-emerald-800 text-sm font-medium transition">board@heatherridgecondos.org</a>
-                </div>
-                <!-- Authority & Response Warning -->
-                <p class="text-xs text-slate-500 leading-relaxed px-1">
-                    <strong class="text-slate-700">Response Policy:</strong> Emails are received and reviewed by all directors. To comply with Washington open-meeting laws, the Board does not debate or vote via email. Items requiring action will be routed to management or placed on the next formal meeting agenda. Individual directors cannot unilaterally waive rules or authorize work.
-                </p>
-            </div>
-        </section>
-
-        <!-- Document Vault -->
-        <section class="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 md:p-8 mb-12">
-            <h2 class="text-xl font-bold border-b border-slate-200 pb-4 mb-2 text-emerald-800 tracking-wide">Public Documents</h2>
-            <p class="text-xs text-slate-500 mb-5">Provided online for convenience. The officially recorded declaration, recorded amendments, and formally adopted Association documents control if a discrepancy exists. Last reviewed: August 2026.</p>
-            
-            <div class="space-y-3">
-                <!-- House Rules -->
-                <a href="House%20Rules%20and%20Regulations,%20Heather%20Ridge.pdf" class="block p-4 hover:bg-slate-50 rounded-2xl border border-slate-200 transition group">
-                    <div class="flex justify-between items-center">
-                        <span class="font-semibold text-slate-800 group-hover:text-emerald-700 text-sm transition">House Rules (July 2026)</span>
-                        <span class="text-slate-400 group-hover:text-emerald-600 transition">&rarr;</span>
-                    </div>
-                    <p class="text-xs text-slate-500 mt-1">Includes deck BBQ fire ban, smoke detector testing, and the 55°F winter heating mandate.</p>
-                </a>
-
-                <!-- CC&Rs -->
-                <a href="Declaration,%20Heather%20Ridge.pdf" class="block p-4 hover:bg-slate-50 rounded-2xl border border-slate-200 transition group">
-                    <div class="flex justify-between items-center">
-                        <span class="font-semibold text-slate-800 group-hover:text-emerald-700 text-sm transition">Condominium Declaration (CC&Rs)</span>
-                        <span class="text-slate-400 group-hover:text-emerald-600 transition">&rarr;</span>
-                    </div>
-                    <p class="text-xs text-slate-500 mt-1">Legally recorded property boundaries and community covenants.</p>
-                </a>
-
-                <!-- Bylaws -->
-                <a href="Bylaws,%20Heather%20Ridge%20Complete.pdf" class="block p-4 hover:bg-slate-50 rounded-2xl border border-slate-200 transition group">
-                    <div class="flex justify-between items-center">
-                        <span class="font-semibold text-slate-800 group-hover:text-emerald-700 text-sm transition">Association Bylaws</span>
-                        <span class="text-slate-400 group-hover:text-emerald-600 transition">&rarr;</span>
-                    </div>
-                    <p class="text-xs text-slate-500 mt-1">Rules regarding board elections, meetings, and voting quorum.</p>
-                </a>
             </div>
         </section>
 
+        <section class="section section-muted" id="start-here" aria-labelledby="orientation-title">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <p class="eyebrow">A quick orientation</p>
+                        <h2 id="orientation-title">New, renting, buying, or selling?</h2>
+                    </div>
+                    <p class="section-intro">A few things are worth knowing up front. The governing documents control; these notes are only a starting point.</p>
+                </div>
+
+                <div class="orientation-grid">
+                    <article class="orientation-card">
+                        <h3>Owners</h3>
+                        <ul>
+                            <li>Provide current tenants or occupants with the House Rules.</li>
+                            <li>You remain responsible for tenants, guests, assessments, and damage connected to your unit.</li>
+                            <li>Review the insurance guidance carefully — especially walls-in coverage and the Association deductible.</li>
+                            <li>Keep heat at or above the required minimum and check smoke detectors and water heaters regularly.</li>
+                        </ul>
+                    </article>
+
+                    <article class="orientation-card">
+                        <h3>Renters &amp; residents</h3>
+                        <ul>
+                            <li>The House Rules apply to owners, renters, residents, and guests.</li>
+                            <li>Lease and unit-specific issues usually start with your landlord or unit owner.</li>
+                            <li>Concerns that need Board attention generally route through the unit owner.</li>
+                            <li>Use the maintenance queue for common-area problems and include your unit number.</li>
+                        </ul>
+                    </article>
+
+                    <article class="orientation-card">
+                        <h3>Buyers, sellers &amp; agents</h3>
+                        <ul>
+                            <li>Review the Declaration, Bylaws, and House Rules before closing.</li>
+                            <li>Contact property management early for resale, escrow, account, and portal questions.</li>
+                            <li>Do not rely on summaries alone; recorded and formally adopted documents control.</li>
+                            <li>Parking, pets, alterations, rentals, and insurance requirements deserve special attention.</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="community-guide" aria-labelledby="guide-title">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <p class="eyebrow">Community guide</p>
+                        <h2 id="guide-title">The rules residents ask about most</h2>
+                    </div>
+                    <p class="section-intro">Plain-language answers to the questions that come up most often. This is not a substitute for the House Rules or the recorded governing documents.</p>
+                </div>
+
+                <p class="guide-note"><strong>Important:</strong> This guide summarizes selected provisions for convenience. The formally adopted House Rules, recorded Declaration, Bylaws, applicable law, and any properly approved accommodations control if a discrepancy exists.</p>
+
+                <div class="guide-grid">
+                    <details class="guide-item">
+                        <summary>Parking &amp; vehicles <span>Assigned spaces, guest parking, permits, and towing risk</span></summary>
+                        <div class="guide-content">
+                            <ul>
+                                <li>Each unit has one assigned numbered parking space. Unauthorized vehicles in assigned spaces may be towed at the vehicle owner’s expense.</li>
+                                <li>Residents are expected to use their assigned space first. Guest spaces are first come, first served.</li>
+                                <li>The House Rules limit parking to one vehicle per licensed driver, with a maximum of two vehicles per unit. Parking passes are required.</li>
+                                <li>Observe the 5 mph speed limit, directional arrows, fire lanes, and walkway access at all times.</li>
+                                <li>Vehicle repairs are prohibited except very minor work that must be completed within 24 hours. Washing cars on the property is prohibited under City of Kent stormwater rules.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="guide-item">
+                        <summary>Pets <span>Leashes, cleanup, size and breed restrictions, and amenity limits</span></summary>
+                        <div class="guide-content">
+                            <ul>
+                                <li>Dogs must be on leash in common areas, and owners must pick up after pets.</li>
+                                <li>Pets are prohibited in recreational facilities and are never allowed in the pool.</li>
+                                <li>The House Rules include a 40-pound limit and breed restrictions, subject to applicable law and any approved reasonable accommodation. Review the rules before bringing a new animal into the community.</li>
+                                <li>Cats may not wander the property unattended.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="guide-item">
+                        <summary>Noise, quiet hours &amp; construction <span>Evening quiet hours and remodeling limits</span></summary>
+                        <div class="guide-content">
+                            <ul>
+                                <li>Quiet hours are 10:00 PM to 8:00 AM. Music, televisions, instruments, and appliances should not disturb neighbors.</li>
+                                <li>Washer and dryer use should be avoided during quiet hours.</li>
+                                <li>Interior remodeling or construction is limited to 8:00 AM to 8:00 PM, with no construction on Sundays.</li>
+                                <li>Construction debris may not be placed in or beside the dumpsters and must be hauled off site.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="guide-item">
+                        <summary>Trash &amp; recycling <span>What can — and cannot — go in the dumpsters</span></summary>
+                        <div class="guide-content">
+                            <ul>
+                                <li>Bag household garbage and keep dumpster lids closed.</li>
+                                <li>Break down boxes and follow the posted recycling guidelines. The smaller dumpster is for recycling only.</li>
+                                <li>No mattresses, furniture, tires, hazardous items, paint, flammable materials, medical waste, or non-household garbage in or beside the dumpsters.</li>
+                                <li>Fireplace ashes must be fully extinguished before disposal.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="guide-item">
+                        <summary>Decks, patios &amp; fire safety <span>Open-flame restrictions and required safety habits</span></summary>
+                        <div class="guide-content">
+                            <ul>
+                                <li>BBQ grills and fire pits — gas, charcoal, or propane — may not be used or stored on decks, balconies, patios, or within 30 feet of any building.</li>
+                                <li>The House Rules separately describe a gas BBQ in the pool area for resident use; coordinate with the onsite manager regarding the propane tank.</li>
+                                <li>Keep stairs, walkways, breezeways, and entrances clear for fire and emergency access.</li>
+                                <li>Maintain at least 55°F in all areas of the building and units to reduce freezing and water damage risk.</li>
+                                <li>Test smoke detectors regularly and check water heaters for dampness, rust, or leaking.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="guide-item">
+                        <summary>Pool, cabana &amp; shared amenities <span>Reservations, guests, and safety expectations</span></summary>
+                        <div class="guide-content">
+                            <ul>
+                                <li>There is no lifeguard on duty; pool use is at your own risk.</li>
+                                <li>Residents under 14 must be accompanied by an adult resident age 18 or older. Pool use is limited to the resident plus five guests per unit.</li>
+                                <li>No pets in recreational facilities or immediately surrounding areas; no glass in the pool or pool area; no food, beverages, cigarettes, or cigars within 6 feet of the pool.</li>
+                                <li>The cabana is generally open 10:00 AM to 8:00 PM. Private or larger gatherings require advance arrangements and a deposit; the pool is not included in cabana reservations.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="guide-item">
+                        <summary>Rentals &amp; roommates <span>Owner responsibilities before occupancy</span></summary>
+                        <div class="guide-content">
+                            <ul>
+                                <li>Owners must provide renters and occupants with the House Rules and remain responsible for their conduct.</li>
+                                <li>Before occupancy, owners must follow the application, identification, and background-check requirements in the House Rules for adult tenants or roommates.</li>
+                                <li>Renters with concerns that need Board attention should work through the unit owner.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="guide-item">
+                        <summary>Insurance &amp; water loss <span>Walls-in coverage, deductibles, and prevention</span></summary>
+                        <div class="guide-content">
+                            <ul>
+                                <li>The House Rules describe a $50,000 condominium building/grounds insurance deductible and state that owners are required to carry walls-in coverage for their units.</li>
+                                <li>Review coverage with your insurer for loss assessment, interior property, liability, water loss, and deductible exposure. Renters should consider renters insurance.</li>
+                                <li>Owners are responsible for water heaters and plumbing fixtures within their units. Report active leaks promptly.</li>
+                            </ul>
+                        </div>
+                    </details>
+
+                    <details class="guide-item">
+                        <summary>Alterations &amp; exterior appearance <span>Approval before changing visible or shared components</span></summary>
+                        <div class="guide-content">
+                            <ul>
+                                <li>Written Board approval is required before altering limited common areas, exterior appearance, planting areas, doors, screens, rails, or other visible portions of a unit or building.</li>
+                                <li>Outward-facing window coverings must preserve the uniform exterior appearance described in the House Rules.</li>
+                                <li>Do not store personal items in walkways, stair landings, entry halls, or breezeways.</li>
+                            </ul>
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <section class="section section-muted" id="documents" aria-labelledby="documents-title">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <p class="eyebrow">Document library</p>
+                        <h2 id="documents-title">Governing documents</h2>
+                    </div>
+                    <p class="section-intro">Start with the House Rules for day-to-day questions. Use the Declaration and Bylaws for ownership, governance, voting, assessments, and legal framework.</p>
+                </div>
+
+                <div class="document-list">
+                    <article class="document-card">
+                        <a class="document-main" href="House%20Rules%20and%20Regulations,%20Heather%20Ridge.pdf">
+                            <span class="document-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6Z"/><path d="M14 2v6h6"/><path d="M9 13h7"/><path d="M9 17h7"/></svg></span>
+                            <div>
+                                <span class="document-kicker">PDF · Day-to-day rules</span>
+                                <h3>House Rules and Regulations</h3>
+                                <p>Parking, pets, quiet hours, amenities, trash, rentals, insurance guidance, enforcement, and fines. This is usually the best first stop for residents.</p>
+                                <span class="document-open">Open House Rules PDF</span>
+                            </div>
+                        </a>
+                    </article>
+
+                    <article class="document-card">
+                        <a class="document-main" href="Bylaws,%20Heather%20Ridge%20Complete.pdf">
+                            <span class="document-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6Z"/><path d="M14 2v6h6"/><path d="M9 13h7"/><path d="M9 17h7"/></svg></span>
+                            <div>
+                                <span class="document-kicker">Original scan + verified transcript</span>
+                                <h3>Association Bylaws</h3>
+                                <p>Membership, voting, owner meetings, the Board of Directors, assessments, officers, bylaw amendments, and foreclosure rental provisions.</p>
+                                <span class="document-open">Open original scanned PDF</span>
+                            </div>
+                        </a>
+                        <div class="document-alternates" role="group" aria-label="Accessible bylaws formats">
+                            <a href="heather-ridge-bylaws-transcript.pdf" aria-label="Open searchable bylaws transcript PDF">Searchable PDF</a>
+                            <a href="heather-ridge-bylaws-transcript.txt" aria-label="Open plain-text bylaws transcript">Plain text</a>
+                        </div>
+                    </article>
+
+                    <article class="document-card">
+                        <a class="document-main" href="Declaration,%20Heather%20Ridge.pdf">
+                            <span class="document-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6Z"/><path d="M14 2v6h6"/><path d="M9 13h7"/><path d="M9 17h7"/></svg></span>
+                            <div>
+                                <span class="document-kicker">PDF scan · Recorded legal framework</span>
+                                <h3>Condominium Declaration (CC&amp;Rs)</h3>
+                                <p>The recorded declaration governing property interests, common and limited common areas, owner obligations, and the legal structure of the condominium.</p>
+                                <span class="document-open">Open Declaration PDF</span>
+                            </div>
+                        </a>
+                    </article>
+                </div>
+
+                <p class="guide-note"><strong>Document note:</strong> Online copies are provided for convenience. The officially recorded Declaration, recorded amendments, and formally adopted Association documents control if a discrepancy exists. The bylaws transcription is a carefully reviewed accessibility copy; the original scan remains linked beside it.</p>
+            </div>
+        </section>
+
+        <section class="section" id="contact" aria-labelledby="contact-title">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <p class="eyebrow">Contact &amp; support</p>
+                        <h2 id="contact-title">Who to contact</h2>
+                    </div>
+                    <p class="section-intro">A clear, written request with your unit number is the fastest way to get a useful response. Include photos when they help document the issue.</p>
+                </div>
+
+                <div class="contact-layout">
+                    <div class="contact-grid">
+                        <article class="contact-card urgent">
+                            <h3>Immediate danger or active emergency</h3>
+                            <p>Call 911 first for threats to life, safety, or property. For urgent property issues after immediate safety is addressed, call One Way Properties. Email is not continuously monitored.</p>
+                            <div class="contact-methods">
+                                <a href="tel:911">Call 911</a>
+                                <a href="tel:2533933555">One Way Properties: 253-393-3555</a>
+                            </div>
+                        </article>
+
+                        <article class="contact-card">
+                            <h3>Property management</h3>
+                            <p><strong>Jason Drengson, One Way Properties.</strong> Routine dues, portal access, maintenance coordination, resale/account questions, and issues involving Association-maintained components should begin here.</p>
+                            <div class="contact-methods">
+                                <a href="mailto:jason@onewayproperties.net">jason@onewayproperties.net</a>
+                                <button type="button" data-copy="jason@onewayproperties.net">Copy email</button>
+                                <a href="tel:2533933555">253-393-3555</a>
+                            </div>
+                        </article>
+
+                        <article class="contact-card">
+                            <h3>Maintenance queue</h3>
+                            <p>Use the maintenance address for common-area issues. Include your unit number, exact location, when the issue started, whether damage is active, and photos if available.</p>
+                            <div class="contact-methods">
+                                <a href="mailto:maintenance@heatherridgecondos.org?subject=Maintenance%20Request%20-%20Unit%20%23">maintenance@heatherridgecondos.org</a>
+                                <button type="button" data-copy="maintenance@heatherridgecondos.org">Copy email</button>
+                            </div>
+                        </article>
+
+                        <article class="contact-card">
+                            <h3>HOA Board of Directors</h3>
+                            <p>For governance and operational matters that remain unresolved after management has had a reasonable opportunity to respond.</p>
+                            <div class="contact-methods">
+                                <a href="mailto:board@heatherridgecondos.org">board@heatherridgecondos.org</a>
+                                <button type="button" data-copy="board@heatherridgecondos.org">Copy email</button>
+                            </div>
+                        </article>
+
+                        <p class="board-note"><strong>Board response policy:</strong> Emails are received and reviewed by all directors. To comply with Washington open-meeting laws, the Board does not debate or vote by email. Items requiring action will be routed to management or placed on a formal meeting agenda. Individual directors cannot unilaterally waive rules or authorize work.</p>
+                    </div>
+
+                    <aside class="template-card" aria-labelledby="template-title">
+                        <h3 id="template-title">Before you report maintenance</h3>
+                        <p>Including these details up front usually means a faster answer.</p>
+                        <ol>
+                            <li>Include your unit number and best contact information.</li>
+                            <li>Give the exact location and whether it is inside your unit or in a common area.</li>
+                            <li>Say when it started and whether water is actively leaking or anyone is in danger.</li>
+                            <li>Attach clear photos and note anything already done to limit damage.</li>
+                        </ol>
+                        <a class="button" href="mailto:maintenance@heatherridgecondos.org?subject=Maintenance%20Request%20-%20Unit%20%23&amp;body=Unit%20number%3A%0AExact%20location%3A%0AWhat%20is%20happening%3F%0AWhen%20did%20it%20start%3F%0AIs%20water%20actively%20leaking%20or%20is%20anyone%20in%20danger%3F%0A%0APlease%20attach%20photos%20if%20available.">Start a maintenance email</a>
+                    </aside>
+                </div>
+            </div>
+        </section>
     </main>
 
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h2>Heather Ridge Condominiums</h2>
+                    <p>9623 S 248th St, Kent, Washington</p>
+                    <p>This public page is maintained as a convenient resident resource. Summaries do not amend or replace the recorded Declaration, Bylaws, House Rules, applicable law, or formal Association action.</p>
+                </div>
+                <nav class="footer-links" aria-label="Footer links">
+                    <a href="https://portal.heatherridgecondos.org" target="_blank" rel="noopener">Resident portal</a>
+                    <a href="#documents">Governing documents</a>
+                    <a href="#contact">Contact &amp; support</a>
+                </nav>
+            </div>
+            <div class="footer-bottom">
+                <span>Heather Ridge Condominium Homeowners Association</span>
+                <span>Content reviewed November 2026</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const toggle = document.querySelector('[data-theme-toggle]');
+            if (toggle) {
+                const syncLabel = function () {
+                    const light = document.documentElement.getAttribute('data-theme') === 'light';
+                    toggle.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+                };
+                syncLabel();
+                toggle.addEventListener('click', function () {
+                    const light = document.documentElement.getAttribute('data-theme') === 'light';
+                    try {
+                        if (light) {
+                            document.documentElement.removeAttribute('data-theme');
+                            localStorage.removeItem('hr-theme');
+                        } else {
+                            document.documentElement.setAttribute('data-theme', 'light');
+                            localStorage.setItem('hr-theme', 'light');
+                        }
+                    } catch (error) {}
+                    syncLabel();
+                });
+            }
+        })();
+    </script>
+
+    <script>
+        (function () {
+            const status = document.getElementById('copy-status');
+
+            function announce(message) {
+                if (status) status.textContent = message;
+            }
+
+            function fallbackCopy(text) {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.setAttribute('readonly', '');
+                textarea.style.position = 'fixed';
+                textarea.style.inset = '0 auto auto 0';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                let copied = false;
+                try {
+                    copied = document.execCommand('copy');
+                } catch (error) {
+                    copied = false;
+                }
+                textarea.remove();
+                return copied;
+            }
+
+            document.addEventListener('click', async function (event) {
+                const button = event.target.closest('[data-copy]');
+                if (!button) return;
+
+                const text = button.getAttribute('data-copy');
+                const original = button.textContent;
+                let copied = false;
+
+                if (navigator.clipboard && window.isSecureContext) {
+                    try {
+                        await navigator.clipboard.writeText(text);
+                        copied = true;
+                    } catch (error) {
+                        copied = fallbackCopy(text);
+                    }
+                } else {
+                    copied = fallbackCopy(text);
+                }
+
+                button.textContent = copied ? 'Copied' : 'Copy failed';
+                announce(copied ? text + ' copied to clipboard.' : 'Copy failed. Please copy the address manually.');
+                window.setTimeout(function () {
+                    button.textContent = original;
+                }, 1800);
+            });
+        })();
+    </script>
 </body>
 </html>
